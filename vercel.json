@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd bible-app && npm install && npm run build",
+  "outputDirectory": "bible-app/.next",
+  "installCommand": "cd bible-app && npm install",
+  "framework": "nextjs",
+  "devCommand": "cd bible-app && npm run dev"
+}
