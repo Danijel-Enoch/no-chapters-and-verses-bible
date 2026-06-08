@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap');
+@import "tailwindcss";
+
+:root {
+  --parchment: #f2e0b6;
+  --parchment-dark: #e8d49a;
+  --parchment-sidebar: #dfc98a;
+  --ink: #1e0f00;
+  --ink-light: #4a2e10;
+  --ink-faint: #7a5c38;
+  --sepia-border: #b89050;
+  --sepia-rule: #c4a35a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--parchment-dark);
+  color: var(--ink);
+  font-family: 'IM Fell English', Georgia, serif;
+}
+
+/* Parchment texture via layered gradients */
+.parchment-bg {
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(180, 130, 60, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 90%, rgba(140, 90, 30, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 0%, rgba(120, 80, 20, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(120, 80, 20, 0.15) 0%, transparent 40%);
+}
+
+.parchment-sidebar {
+  background-color: var(--parchment-sidebar);
+  background-image:
+    radial-gradient(ellipse at 0% 50%, rgba(120, 80, 20, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse at 100% 0%, rgba(160, 110, 40, 0.1) 0%, transparent 50%);
+}
+
+/* Scroll reader fade edges */
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 4%,
+    black 96%,
+    transparent 100%
+  );
+}
+
+/* Prose text */
+.prose-scroll {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.95;
+  color: var(--ink);
+  text-align: justify;
+}
+
+.prose-scroll p {
+  margin-bottom: 0;
+  text-indent: 2em;
+}
+
+/* Ornamental divider */
+.ornament-divider {
+  text-align: center;
+  color: var(--sepia-rule);
+  font-size: 1.1rem;
+  letter-spacing: 0.5em;
+  margin: 1.8rem 0;
+  user-select: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--parchment-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sepia-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
