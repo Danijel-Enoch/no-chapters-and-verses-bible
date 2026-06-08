@@ -11,6 +11,26 @@ interface SidebarProps {
   isGenerating: boolean;
 }
 
+function BookLink({ book, currentBook }: { book: string; currentBook: string | null }) {
+  const isActive = currentBook === book;
+  return (
+    <li>
+      <Link
+        href={`/${bookToSlug(book)}`}
+        className="sidebar-book-link block px-6 py-1 text-sm transition-colors"
+        style={{
+          color: isActive ? "var(--ink)" : "var(--ink-light)",
+          fontWeight: isActive ? "bold" : "normal",
+          background: isActive ? "var(--active-bg)" : undefined,
+          borderLeft: isActive ? "3px solid var(--sepia-rule)" : "3px solid transparent",
+        }}
+      >
+        {book}
+      </Link>
+    </li>
+  );
+}
+
 export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating }: SidebarProps) {
   const params = useParams();
   const currentSlug = params?.book as string | undefined;
@@ -20,13 +40,21 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
   const [ntOpen, setNtOpen] = useState(true);
 
   return (
-    <aside className="parchment-sidebar flex flex-col h-full w-64 flex-shrink-0 border-r-2 overflow-hidden" style={{ borderColor: "var(--sepia-border)" }}>
+    <aside
+      className="parchment-sidebar flex flex-col h-full w-64 flex-shrink-0 border-r-2 overflow-hidden"
+      style={{ borderColor: "var(--sepia-border)" }}
+    >
       {/* Sidebar header */}
       <div className="px-4 py-4 border-b-2 text-center" style={{ borderColor: "var(--sepia-border)" }}>
-        <p className="text-xs tracking-widest uppercase" style={{ color: "var(--ink-faint)", fontFamily: "'IM Fell English SC', serif" }}>
+        <p
+          className="text-xs tracking-widest uppercase"
+          style={{ color: "var(--ink-faint)", fontFamily: "'IM Fell English SC', serif" }}
+        >
           The Holy Bible
         </p>
-        <p className="text-xs mt-0.5" style={{ color: "var(--ink-faint)" }}>King James Version</p>
+        <p className="text-xs mt-0.5" style={{ color: "var(--ink-faint)" }}>
+          King James Version
+        </p>
       </div>
 
       {/* Book list */}
@@ -34,7 +62,7 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
         {/* Old Testament */}
         <button
           onClick={() => setOtOpen((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-2 text-xs tracking-widest uppercase font-semibold hover:bg-black/5 transition-colors"
+          className="w-full flex items-center justify-between px-4 py-2 text-xs tracking-widest uppercase font-semibold transition-colors sidebar-section-btn"
           style={{ color: "var(--ink-light)", fontFamily: "'IM Fell English SC', serif" }}
         >
           <span>Old Testament</span>
@@ -43,20 +71,7 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
         {otOpen && (
           <ul className="mb-2">
             {OLD_TESTAMENT.map((book) => (
-              <li key={book}>
-                <Link
-                  href={`/${bookToSlug(book)}`}
-                  className="block px-6 py-1 text-sm transition-colors hover:bg-black/10"
-                  style={{
-                    color: currentBook === book ? "var(--ink)" : "var(--ink-light)",
-                    fontWeight: currentBook === book ? "bold" : "normal",
-                    background: currentBook === book ? "rgba(0,0,0,0.1)" : undefined,
-                    borderLeft: currentBook === book ? "3px solid var(--sepia-rule)" : "3px solid transparent",
-                  }}
-                >
-                  {book}
-                </Link>
-              </li>
+              <BookLink key={book} book={book} currentBook={currentBook} />
             ))}
           </ul>
         )}
@@ -64,7 +79,7 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
         {/* New Testament */}
         <button
           onClick={() => setNtOpen((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-2 text-xs tracking-widest uppercase font-semibold hover:bg-black/5 transition-colors"
+          className="w-full flex items-center justify-between px-4 py-2 text-xs tracking-widest uppercase font-semibold transition-colors sidebar-section-btn"
           style={{ color: "var(--ink-light)", fontFamily: "'IM Fell English SC', serif" }}
         >
           <span>New Testament</span>
@@ -73,20 +88,7 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
         {ntOpen && (
           <ul className="mb-2">
             {NEW_TESTAMENT.map((book) => (
-              <li key={book}>
-                <Link
-                  href={`/${bookToSlug(book)}`}
-                  className="block px-6 py-1 text-sm transition-colors hover:bg-black/10"
-                  style={{
-                    color: currentBook === book ? "var(--ink)" : "var(--ink-light)",
-                    fontWeight: currentBook === book ? "bold" : "normal",
-                    background: currentBook === book ? "rgba(0,0,0,0.1)" : undefined,
-                    borderLeft: currentBook === book ? "3px solid var(--sepia-rule)" : "3px solid transparent",
-                  }}
-                >
-                  {book}
-                </Link>
-              </li>
+              <BookLink key={book} book={book} currentBook={currentBook} />
             ))}
           </ul>
         )}
@@ -94,13 +96,16 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
 
       {/* Download buttons */}
       <div className="px-4 py-4 border-t-2 space-y-2" style={{ borderColor: "var(--sepia-border)" }}>
-        <p className="text-xs text-center tracking-widest uppercase mb-3" style={{ color: "var(--ink-faint)" }}>
+        <p
+          className="text-xs text-center tracking-widest uppercase mb-3"
+          style={{ color: "var(--ink-faint)" }}
+        >
           Download as PDF
         </p>
         <button
           onClick={onDownloadBook}
           disabled={!currentBook || isGenerating}
-          className="w-full py-2 px-3 text-sm border-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/10"
+          className="sidebar-dl-btn w-full py-2 px-3 text-sm border-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             borderColor: "var(--sepia-border)",
             color: "var(--ink-light)",
@@ -112,7 +117,7 @@ export default function Sidebar({ onDownloadBook, onDownloadBible, isGenerating 
         <button
           onClick={onDownloadBible}
           disabled={isGenerating}
-          className="w-full py-2 px-3 text-sm border-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/10"
+          className="sidebar-dl-btn w-full py-2 px-3 text-sm border-2 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             borderColor: "var(--sepia-border)",
             color: "var(--ink-light)",

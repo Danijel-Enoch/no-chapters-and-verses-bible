@@ -5,12 +5,14 @@ import Sidebar from "./Sidebar";
 import { downloadSingleBook, downloadFullBible } from "./PDFExport";
 import { rawBookToProse, getBookFilename, BibleBook } from "@/lib/bible-shared";
 import { useParams } from "next/navigation";
+import { useTheme } from "./ThemeProvider";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const params = useParams();
   const currentSlug = params?.book as string | undefined;
+  const { theme, toggle } = useTheme();
 
   const handleDownloadBook = useCallback(async () => {
     if (!currentSlug) return;
@@ -43,7 +45,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/40 z-20 md:hidden"
+          className="fixed inset-0 z-20 md:hidden"
+          style={{ background: "var(--overlay)" }}
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -67,12 +70,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex-1 flex flex-col overflow-hidden parchment-bg">
         {/* Top bar */}
         <header
-          className="flex items-center justify-between px-6 py-3 border-b-2 flex-shrink-0"
+          className="flex items-center justify-between px-4 py-3 border-b-2 flex-shrink-0"
           style={{ borderColor: "var(--sepia-border)" }}
         >
           {/* Mobile hamburger */}
           <button
-            className="md:hidden text-xl"
+            className="md:hidden text-xl w-8"
             style={{ color: "var(--ink-light)" }}
             onClick={() => setSidebarOpen((v) => !v)}
             aria-label="Open books menu"
@@ -89,7 +92,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </span>
           </div>
 
-          <div className="w-8 md:hidden" /> {/* spacer for centering */}
+          {/* Theme toggle */}
+          <button
+            className="theme-toggle"
+            onClick={toggle}
+            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+            title={theme === "light" ? "Dark mode" : "Light mode"}
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+          </button>
         </header>
 
         {/* Scrollable reader */}
