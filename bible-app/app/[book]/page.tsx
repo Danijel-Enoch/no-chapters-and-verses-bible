@@ -16,8 +16,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { book: slug } = await params;
   const bookName = slugToBook(slug);
   return {
-    title: `${bookName} — The Holy Bible KJV`,
-    description: `Read the book of ${bookName} from the King James Bible as flowing prose.`,
+    title: `Book of ${bookName} — No Chapters or Verses`,
+    description: `Read the book of ${bookName} from the King James Bible as uninterrupted flowing prose, with no chapter numbers or verse numbers — pure Scripture as continuous text.`,
+    keywords: [
+      `${bookName} without chapters`,
+      `${bookName} without verses`,
+      `Book of ${bookName} KJV`,
+      `${bookName} flowing prose`,
+      `${bookName} no chapter numbers`,
+      `${bookName} no verse numbers`,
+      "King James Version",
+      "Bible without chapters and verses",
+    ],
+    openGraph: {
+      title: `Book of ${bookName} — Bible Without Chapters or Verses`,
+      description: `Read ${bookName} from the King James Bible as pure, uninterrupted prose. No chapter or verse numbers — just the Word.`,
+    },
+    twitter: {
+      title: `Book of ${bookName} — Bible Without Chapters or Verses`,
+      description: `Read ${bookName} from the KJV Bible as flowing prose, without any chapter or verse numbers.`,
+    },
   };
 }
 

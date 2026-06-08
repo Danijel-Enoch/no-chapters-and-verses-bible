@@ -3,8 +3,49 @@ import "./globals.css";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "The Holy Bible — King James Version",
-  description: "Read the King James Bible as flowing prose — no chapters or verse numbers.",
+  title: {
+    default: "Bible Without Chapters and Verses — KJV",
+    template: "%s | Bible Without Chapters and Verses",
+  },
+  description:
+    "Read the King James Version Bible without chapter numbers or verse numbers. The text flows as pure, uninterrupted prose — just as it was meant to be read. No divisions, no distractions.",
+  keywords: [
+    "Bible without chapters",
+    "Bible without verses",
+    "Bible without chapter and verse numbers",
+    "KJV prose Bible",
+    "King James Version",
+    "read the Bible as prose",
+    "uninterrupted Bible reading",
+    "Bible flowing text",
+    "chapter-free Bible",
+    "verse-free Bible",
+    "continuous Bible text",
+  ],
+  authors: [{ name: "King James Version" }],
+  creator: "Bible Without Chapters and Verses",
+  openGraph: {
+    type: "website",
+    title: "Bible Without Chapters and Verses — KJV",
+    description:
+      "Read the entire King James Bible as flowing prose with no chapter numbers or verse numbers. Pure, uninterrupted Scripture.",
+    siteName: "Bible Without Chapters and Verses",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "Bible Without Chapters and Verses — KJV",
+    description:
+      "Read the King James Bible as pure flowing prose — no chapters, no verse numbers, no distractions.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
